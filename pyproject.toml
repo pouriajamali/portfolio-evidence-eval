@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-evidence-eval"
+version = "0.1.0"
+description = "Offline evaluation of structured answers against annotated evidence"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Pouria Jamali"}]
+maintainers = [{name = "Pouria Jamali"}]
+license = "MIT"
+license-files = ["LICENSE", "SOURCES.md"]
+dependencies = []
+
+[project.scripts]
+portfolio-eval = "portfolio_evidence_eval.cli:main"
+
+[project.urls]
+Author = "https://github.com/pouriajamali"
+
+[tool.setuptools.packages.find]
+where = ["src"]
