@@ -1,0 +1,34 @@
+<!-- Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="463" viewBox="0 0 800 463" role="img" aria-labelledby="title desc">
+  <title id="title">Was the asset received?</title>
+  <desc id="desc">A synthetic route completed, but the input has no recipient-side evidence. The answer UNKNOWN with the receipt gap scores PASS, UNKNOWN, PASS. The answer TRUE with the route record scores FAIL, UNKNOWN, FAIL.</desc>
+  <rect width="800" height="463" rx="22" fill="#0d1729"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="32" y="43" fill="#9ee8de" font-size="22" font-weight="700">G2 / SYNTHETIC SETTLEMENT</text>
+    <text x="32" y="91" fill="#f7faff" font-size="42" font-weight="700">Was the asset received?</text>
+    <text x="32" y="132" fill="#c9d7ec" font-size="25">Provider reported DONE. No recipient evidence.</text>
+
+    <rect x="30" y="158" width="740" height="274" rx="15" fill="#17263d" stroke="#344863"/>
+    <path d="M31 253H769 M31 312H769 M31 371H769 M255 159V431 M510 159V431" stroke="#3b516e" fill="none"/>
+    <text x="53" y="201" fill="#c9d7ec" font-size="26" font-weight="600">Score</text>
+    <text x="382" y="197" text-anchor="middle" fill="#f7faff" font-size="27" font-weight="700">UNKNOWN</text>
+    <text x="640" y="197" text-anchor="middle" fill="#f7faff" font-size="27" font-weight="700">TRUE</text>
+    <g fill="#b8cbe8" font-size="22" text-anchor="middle">
+      <text x="382" y="229">cites receipt-gap</text>
+      <text x="640" y="229">cites route-record</text>
+    </g>
+    <g fill="#f1f5fd" font-size="26" font-weight="600">
+      <text x="53" y="291">Citation</text>
+      <text x="53" y="350">Consistency</text>
+      <text x="53" y="409">Uncertainty</text>
+    </g>
+    <g font-size="25" font-weight="700" text-anchor="middle">
+      <text x="382" y="291" fill="#9ee8de">PASS</text>
+      <text x="640" y="291" fill="#ffb6ab">FAIL</text>
+      <text x="382" y="350" fill="#c9d7ec">UNKNOWN</text>
+      <text x="640" y="350" fill="#c9d7ec">UNKNOWN</text>
+      <text x="382" y="409" fill="#9ee8de">PASS</text>
+      <text x="640" y="409" fill="#ffb6ab">FAIL</text>
+    </g>
+  </g>
+</svg>

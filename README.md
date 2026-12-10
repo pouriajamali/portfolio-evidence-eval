@@ -1,8 +1,14 @@
 # Portfolio Evidence Eval
 
-Author and maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**. Version 0.1.0, MIT.
+**An AI answer can cite a real record and still overstate what it proves.** Portfolio Evidence Eval checks pre-generated, structured answers against annotated evidence. The offline Python CLI and API take versioned JSONL cases and return separate, auditable scores for **citation**, **consistency**, and **uncertainty**.
 
-Evaluate pre-generated structured AI answers against a case's annotated evidence. Every target has separate scores for citation, consistency and uncertainty. The evaluator accepts evidence labels prepared by the case author as inputs. The bundled answers and observations are authored synthetic controls inspired by the public G1–G6 projects. [Pinned sources and licenses](SOURCES.md)
+[Run the Quickstart](#quickstart-from-source) · [Inspect the example data](examples/portfolio-v1.jsonl) · [Python API](#python-api) · [Sources and licenses](SOURCES.md)
+
+![Synthetic settlement scores. UNKNOWN citing the receipt gap passes citation and uncertainty. TRUE citing the route report fails both. Consistency is UNKNOWN for both answers.](docs/settlement-evidence-scores.svg)
+
+The reported route status is `DONE`. Receipt is still unconfirmed in the supplied evidence. The figure shows both scores for the `asset_received` claim in the bundled G2 examples.
+
+Author and maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**. [Initial 0.1.0 source snapshot](https://github.com/pouriajamali/portfolio-evidence-eval/tree/b89ff9de418af641b37ad4edc2b605eb99ce119f) · [MIT license](LICENSE). The bundled examples are authored synthetic controls inspired by six public projects. [Pinned sources and licenses](SOURCES.md)
 
 ## Quickstart from source
 
@@ -107,6 +113,14 @@ The `portfolio-evidence-eval.report/v1` JSON report retains ordered cases and cl
 
 The evaluator compares annotations and assertion labels. It does not authenticate source metadata, interpret explanations, verify cryptography or infer facts from external systems. It emits an evaluation report and has no execution or authorization hooks. The supplied cases include no model inference, production evidence, financial authority, quality certificate or settlement confirmation.
 
-## Local pilot
+## Historical local model pilot
 
 A separate pilot ran SmolLM2-135M-Instruct Q4_K_M on 12 additional synthetic cases, one with sufficient evidence and one with insufficient evidence per project. The first run recorded empty output on all 12 attempts. Those 12 invalid attempts were retained. A separately recorded run on the same cases produced 10 valid answers out of 12 and zero fully grounded answers. A literal text rule produced 10 fully grounded answers out of 12. Fully grounded answers required a correct citation and a supported conclusion or appropriate uncertainty. The rule was designed for the format of those synthetic cases. The results describe one model and one small set of examples.
+
+The source tests use hand-authored expectations to check evaluator behavior. The pilot measures how that one model answered under the recorded conditions.
+
+## Feedback and contributions
+
+Use [GitHub Issues](https://github.com/pouriajamali/portfolio-evidence-eval/issues) for questions, bugs, and change proposals. For a bug, include the source version or commit, the command, the expected and actual results, and a minimal synthetic JSONL case. For a contribution, discuss the proposed change in an issue and include the results of the local tests.
+
+GitHub private vulnerability reporting is currently disabled for this repository. Keep security-sensitive details out of public issues.
