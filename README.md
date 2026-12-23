@@ -1,5 +1,7 @@
 # Portfolio Evidence Eval
 
+Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 **An AI answer can cite a real record and still overstate what it proves.** Portfolio Evidence Eval checks pre-generated, structured answers against annotated evidence. The offline Python CLI and API take versioned JSONL cases and return separate, auditable scores for **citation**, **consistency**, and **uncertainty**.
 
 [Run the Quickstart](#quickstart-from-source) · [Inspect the example data](examples/portfolio-v1.jsonl) · [Python API](#python-api) · [Sources and licenses](SOURCES.md)
@@ -123,4 +125,4 @@ The source tests use hand-authored expectations to check evaluator behavior. The
 
 Use [GitHub Issues](https://github.com/pouriajamali/portfolio-evidence-eval/issues) for questions, bugs, and change proposals. For a bug, include the source version or commit, the command, the expected and actual results, and a minimal synthetic JSONL case. For a contribution, discuss the proposed change in an issue and include the results of the local tests.
 
-GitHub private vulnerability reporting is currently disabled for this repository. Keep security-sensitive details out of public issues.
+Use the [private reporting instructions](SECURITY.md) for security issues.
