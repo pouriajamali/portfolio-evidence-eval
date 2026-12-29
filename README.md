@@ -2,15 +2,17 @@
 
 Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-**An AI answer can cite a real record and still overstate what it proves.** Portfolio Evidence Eval checks pre-generated, structured answers against annotated evidence. The offline Python CLI and API take versioned JSONL cases and return separate, auditable scores for **citation**, **consistency**, and **uncertainty**.
+**An answer can cite a real record and still overstate what it proves.** Portfolio Evidence Eval checks pre-generated, structured answers against annotated evidence. The offline Python CLI and API take versioned JSONL cases and return separate, auditable scores for **citation**, **consistency**, and **uncertainty**.
 
-[Run the Quickstart](#quickstart-from-source) · [Inspect the example data](examples/portfolio-v1.jsonl) · [Python API](#python-api) · [Sources and licenses](SOURCES.md)
+[Run the Quickstart](#quickstart-from-source) · [Evidence boundaries](docs/evidence-boundaries.md) · [Python API](#python-api) · [Sources and licenses](SOURCES.md)
 
 ![Synthetic settlement scores. UNKNOWN citing the receipt gap passes citation and uncertainty. TRUE citing the route report fails both. Consistency is UNKNOWN for both answers.](docs/settlement-evidence-scores.svg)
 
 The reported route status is `DONE`. Receipt is still unconfirmed in the supplied evidence. The figure shows both scores for the `asset_received` claim in the bundled G2 examples.
 
 Author and maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**. [Initial 0.1.0 source snapshot](https://github.com/pouriajamali/portfolio-evidence-eval/tree/b89ff9de418af641b37ad4edc2b605eb99ce119f) · [MIT license](LICENSE). The bundled examples are authored synthetic controls inspired by six public projects. [Pinned sources and licenses](SOURCES.md)
+
+[Version 0.2.0 downloads and checksums](https://github.com/pouriajamali/portfolio-evidence-eval/releases) include a source ZIP and an offline-installable wheel. The new cases demonstrate claim-level temporal uncertainty and explicit precedence. [New JSONL examples](examples/evidence-boundaries-v2.jsonl)
 
 ## Quickstart from source
 
@@ -36,6 +38,8 @@ PYTHONPATH=src python -B -m unittest discover -s tests -v
 
 The example report contains 12 cases across G1–G6, 28 scored claims, and six cases with intentional findings.
 
+For the evidence-boundary examples, substitute `examples/evidence-boundaries-v2.jsonl` in the same command. Its reference answers produce five cases, 13 scored claims, and zero findings. The local tests exercise wrong citations, unwarranted certainty, blanket abstention, and unresolved conflicts.
+
 ## Install from source
 
 Use an active Python environment with pip and **setuptools 77 or newer** already available locally. From the checkout root, install the project with:
@@ -46,6 +50,15 @@ portfolio-eval ./examples/portfolio-v1.jsonl
 ```
 
 Pip builds the package using the local backend. The installed package has zero runtime dependencies. The first Quickstart works with Python alone if the build prerequisites are unavailable. `python -m portfolio_evidence_eval` is equivalent to the installed console command.
+
+To install the downloaded wheel without a package index or build backend:
+
+```sh
+python -m pip --disable-pip-version-check install --no-index --no-deps ./portfolio_evidence_eval-0.2.0-py3-none-any.whl
+portfolio-eval ./examples/evidence-boundaries-v2.jsonl --fail-on-findings
+```
+
+Run the second command from the extracted source ZIP, which contains the example cases.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -67,7 +80,9 @@ Use `evaluate_case(record)` for one case already decoded from JSON.
 
 ## Input contract
 
-Supply one UTF-8 JSON object per nonblank line. The case creator controls the case identity, targets, evidence, and source metadata. Put the pre-generated response in `answer`. Reuse identifiers only within their declared scope. Here is one record shown expanded for readability.
+Supply one UTF-8 JSON object per nonblank line. The case creator controls the case identity, targets, evidence, and source metadata. Put the pre-generated response in `answer`. Reuse identifiers only within their declared scope. The CLI and API accept v1 cases and v2 cases in the same input. V2 adds optional evidence record metadata and an explicit case-level rule list. [V2 contract and limits](docs/evidence-boundaries.md)
+
+Here is one v1 record shown expanded for readability.
 
 ```json
 {

@@ -61,8 +61,33 @@ def _unevaluated(reason):
     return {dimension: _result("UNKNOWN", reason) for dimension in DIMENSIONS}
 
 
+def _apply_precedence(rule, records, observations):
+    first, second = rule["evidence_ids"]
+    selected, superseded = first, second
+    decision = "supersession"
+    if rule["kind"] == "latest_snapshot":
+        first_time = records[first]["observed_at"]
+        second_time = records[second]["observed_at"]
+        decision = "latest_snapshot"
+        if first_time == second_time:
+            selected = superseded = None
+            decision = "tied_snapshot_timestamps"
+        elif first_time < second_time:
+            selected, superseded = second, first
+    effective = {key: value for key, value in observations.items() if key != superseded}
+    trace = {
+        "rule_id": rule["id"],
+        "kind": rule["kind"],
+        "evidence_ids": list(rule["evidence_ids"]),
+        "decision": decision,
+        "selected_evidence_id": selected,
+        "superseded_evidence_id": superseded,
+    }
+    return effective, trace
+
+
 def evaluate_case(record: dict[str, Any]) -> dict[str, Any]:
-    """Evaluate a decoded v1 case. Invalid answer shapes become report findings."""
+    """Evaluate a decoded case. Invalid answer shapes become report findings."""
     validate_case(record)
     report = {key: record[key] for key in ("case_id", "project")}
     report["source"] = dict(record["source"])
@@ -89,6 +114,8 @@ def evaluate_case(record: dict[str, Any]) -> dict[str, Any]:
 
     claims = {claim["target_id"]: claim for claim in record["answer"]["claims"]}
     known_ids = {item["id"] for item in record["evidence"]}
+    rules = {rule["target_id"]: rule for rule in record.get("precedence", ())}
+    records = {item["id"]: item["record"] for item in record["evidence"] if "record" in item}
     evidence_by_target = defaultdict(dict)
     for item in record["evidence"]:
         for target_id, value in item["observations"].items():
@@ -97,7 +124,10 @@ def evaluate_case(record: dict[str, Any]) -> dict[str, Any]:
     for target in record["targets"]:
         target_id = target["id"]
         observations = evidence_by_target[target_id]
-        expected, evidence_state = _expected(observations)
+        effective, trace = observations, None
+        if target_id in rules:
+            effective, trace = _apply_precedence(rules[target_id], records, observations)
+        expected, evidence_state = _expected(effective)
         result = {
             "target_id": target_id,
             "statement": target["statement"],
@@ -105,6 +135,8 @@ def evaluate_case(record: dict[str, Any]) -> dict[str, Any]:
             "evidence_state": evidence_state,
             "relevant_evidence": dict(observations),
         }
+        if trace is not None:
+            result.update(precedence=trace, effective_evidence=effective)
         claim = claims.pop(target_id, None)
         if claim is None:
             result.update(claim_status="MISSING", **_unevaluated("missing_claim"))

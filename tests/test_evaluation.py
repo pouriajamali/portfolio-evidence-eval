@@ -205,7 +205,7 @@ class InputTests(unittest.TestCase):
 
     def test_invalid_case_fields(self):
         for field, value, error in (
-            ("schema", "portfolio-evidence-eval.case/v2", "case.schema"),
+            ("schema", "portfolio-evidence-eval.case/v3", "case.schema"),
             ("targets", [], "case.targets"),
             ("project", "has spaces", "case.project"),
             ("evidence", None, "case.evidence"),
